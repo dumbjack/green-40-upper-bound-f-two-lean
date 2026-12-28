@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Green40.green_40.upper_bound_f_two"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": false,
+  "definition_names": [
+    "Green40.hammingBall",
+    "Green40.IsCoveringSubspace",
+    "Green40.minDensity",
+    "Green40.f"
+  ]
+}

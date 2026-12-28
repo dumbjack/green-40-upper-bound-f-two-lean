@@ -1,0 +1,86 @@
+version: v0.4
+project:
+  name: Green's Open Problem 40 (Upper Bound f(2) <= 1.4238)
+  description: Lean 4 formalization of Green's Open Problem 40 upper bound f(2) <=
+    1.4238 (proving the sharper bound f(2) <= 1 via Kohlmeyer-Kruer's quadratic-map
+    interpolation and parity-check construction), formalized by Gemini Neon.
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.CO
+  - cs.IT
+  msc2020:
+  - 94B05
+  - 94B65
+  - 05B40
+sources:
+- title: Asymptotically optimal binary linear covering codes of radius two
+  authors:
+  - Jensen Kohlmeyer
+  - Liam Kruer
+  location: https://liamkruer.com/assets/work/conjectures/problems/green-40/paper/proof.pdf (2026)
+  type: paper
+  relationship: formalizes
+  note: Proves f(2) <= 1 via doubling of admissible binary quadratic maps using a
+    finite interpolation operator, graph repair into sum bases, and parity-check covering
+    codes, implying f(2) <= 1.4238.
+- title: Covering Codes
+  authors:
+  - Gérard Cohen
+  - Iiro Honkala
+  - Simon Litsyn
+  - Antoine Lobstein
+  location: North-Holland Mathematical Library, Vol. 54, Elsevier (1997)
+  type: book
+  relationship: cites
+  note: Reference [CHL97] cited in the upstream statement for the classical upper bound
+    f(2) <= 1.4238.
+- title: google-deepmind/formal-conjectures (FormalConjectures/GreensOpenProblems/40.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/017f9f77ee753c7a00de0171c9f73a19832b4e89/FormalConjectures/GreensOpenProblems/40.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Green40.green_40.upper_bound_f_two.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/017f9f77ee753c7a00de0171c9f73a19832b4e89/FormalConjectures/GreensOpenProblems/40.lean
+  relationship: adapts
+  note: Adapted Green40.green_40.upper_bound_f_two from upstream commit 017f9f77ee753c7a00de0171c9f73a19832b4e89.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Green40.green_40.upper_bound_f_two
+    from google-deepmind/formal-conjectures.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao (@dumbjack) directed the project, established the research selection
+    criteria and maintains the repository. Gemini Neon generated and refined the Lean
+    formalization. The proof was mechanically checked using Lean 4 and Mathlib. No
+    independent human review of the mathematical proof is claimed.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Green40
+  statements:
+  - name: green_40.upper_bound_f_two
+    status: exact
+    note: Exact match verified against FormalConjectures/GreensOpenProblems/40.lean
+      at commit 017f9f77ee753c7a00de0171c9f73a19832b4e89.
